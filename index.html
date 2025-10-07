@@ -52,6 +52,20 @@
     button:hover {
       background: #e65c00;
     }
+    .mensaje-copiado {
+      margin-top: 18px;
+      color: #ff6f00;
+      font-size: 18px;
+      background: #fff3e0;
+      border-radius: 8px;
+      padding: 10px 5px 8px 5px;
+      display: none;
+      transition: opacity 0.3s;
+    }
+    .mensaje-copiado.visible {
+      display: block;
+      opacity: 1;
+    }
   </style>
 </head>
 <body>
@@ -65,14 +79,26 @@
     <div class="dato"><strong>Titular:</strong> Jose Gonzalez</div>
 
     <button onclick="copiarNumero()">Copiar número</button>
+    <div id="mensajeCopiado" class="mensaje-copiado"></div>
   </div>
 
   <script>
     function copiarNumero() {
       const numero = document.getElementById("numero").innerText;
       navigator.clipboard.writeText(numero).then(() => {
-        alert("Número copiado al portapapeles ✅");
+        mostrarMensaje("Número copiado ¡Gracias por tu compra! 😁");
       });
+    }
+
+    function mostrarMensaje(mensaje) {
+      const mensajeDiv = document.getElementById("mensajeCopiado");
+      mensajeDiv.innerHTML = mensaje;
+      mensajeDiv.classList.add("visible");
+
+      setTimeout(() => {
+        mensajeDiv.classList.remove("visible");
+        mensajeDiv.innerHTML = "";
+      }, 2500);
     }
   </script>
 </body>
