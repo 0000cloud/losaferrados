@@ -14,6 +14,7 @@
       align-items: center;
       height: 100vh;
       margin: 0;
+      position: relative;
     }
     .container {
       background: #fff;
@@ -24,6 +25,7 @@
       width: 90%;
       box-shadow: 0 4px 15px rgba(0,0,0,0.2);
       text-align: center;
+      z-index: 1;
     }
     h1 {
       margin-bottom: 20px;
@@ -52,19 +54,25 @@
     button:hover {
       background: #e65c00;
     }
+
+    /* Mensaje flotante fuera del recuadro */
     .mensaje-copiado {
-      margin-top: 18px;
+      position: absolute;
+      bottom: 40px; /* aparece debajo del recuadro */
+      background: #fff;
       color: #ff6f00;
       font-size: 18px;
-      background: #fff3e0;
-      border-radius: 8px;
-      padding: 10px 5px 8px 5px;
-      display: none;
-      transition: opacity 0.3s;
+      padding: 12px 20px;
+      border-radius: 10px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.6s ease, transform 0.6s ease;
+      transform: translateY(20px);
     }
     .mensaje-copiado.visible {
-      display: block;
       opacity: 1;
+      transform: translateY(0);
     }
   </style>
 </head>
@@ -79,8 +87,10 @@
     <div class="dato"><strong>Titular:</strong> Jose Gonzalez</div>
 
     <button onclick="copiarNumero()">Copiar número</button>
-    <div id="mensajeCopiado" class="mensaje-copiado"></div>
   </div>
+
+  <!-- Mensaje flotante fuera del recuadro -->
+  <div id="mensajeCopiado" class="mensaje-copiado"></div>
 
   <script>
     function copiarNumero() {
